@@ -26,3 +26,6 @@ Thumbs.db
 
 #Raw dataset
 data/raw/
+
+#Temporary local backup
+backup/

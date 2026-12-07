@@ -1,0 +1,700 @@
+/* ============================================================
+   E-COMMERCE CUSTOMER INTELLIGENCE
+   COMPLETE STREAMLIT DASHBOARD THEME
+   ============================================================ */
+
+
+/* ============================================================
+   1. MAIN APPLICATION
+   ============================================================ */
+
+.stApp {
+    background-color: #0b1220;
+    color: #f8fafc;
+}
+
+.block-container {
+    max-width: 1400px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+
+/* ============================================================
+   2. GLOBAL TEXT
+   ============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #f8fafc !important;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+strong {
+    color: #f8fafc;
+}
+
+small {
+    color: #94a3b8;
+}
+
+
+/* ============================================================
+   3. SIDEBAR
+   ============================================================ */
+
+section[data-testid="stSidebar"] {
+    background-color: #111827;
+    border-right: 1px solid #29364a;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 1rem;
+}
+
+section[data-testid="stSidebar"] p {
+    color: #94a3b8;
+}
+
+section[data-testid="stSidebar"] label {
+    color: #cbd5e1 !important;
+}
+
+
+/* Sidebar radio navigation */
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+
+/* ============================================================
+   4. METRIC CARDS
+   ============================================================ */
+
+div[data-testid="stMetric"] {
+    background-color: #182235;
+
+    border: 1px solid #2a374b;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    min-height: 125px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+
+    border-color: #52627a;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Metric label */
+
+div[data-testid="stMetricLabel"] {
+    color: #a8b4c7 !important;
+}
+
+div[data-testid="stMetricLabel"] p {
+    color: #a8b4c7 !important;
+
+    font-weight: 600 !important;
+}
+
+
+/* Metric value */
+
+div[data-testid="stMetricValue"] {
+    color: #ffffff !important;
+}
+
+div[data-testid="stMetricValue"] > div {
+    color: #ffffff !important;
+}
+
+div[data-testid="stMetricValue"] * {
+    color: #ffffff !important;
+}
+
+
+/* Metric delta */
+
+div[data-testid="stMetricDelta"] {
+    color: #4ade80 !important;
+}
+
+div[data-testid="stMetricDelta"] * {
+    color: #4ade80 !important;
+}
+
+
+/* ============================================================
+   5. HERO SECTION
+   ============================================================ */
+
+.dashboard-hero {
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(99, 102, 241, 0.15),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #172033,
+            #111827
+        );
+
+    border: 1px solid #29364a;
+
+    border-radius: 20px;
+
+    padding: 32px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+.dashboard-eyebrow {
+    color: #a5b4fc;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+
+.dashboard-title {
+    color: #ffffff;
+
+    font-size: 38px;
+
+    line-height: 1.15;
+
+    font-weight: 850;
+
+    margin-bottom: 12px;
+}
+
+
+.dashboard-subtitle {
+    color: #b8c4d6;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    max-width: 760px;
+}
+
+
+/* ============================================================
+   6. SECTION LABELS
+   ============================================================ */
+
+.section-label {
+    color: #a5b4fc;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-top: 4px;
+
+    margin-bottom: 7px;
+}
+
+
+/* ============================================================
+   7. CUSTOM CARDS
+   ============================================================ */
+
+.custom-card {
+    background-color: #182235;
+
+    border: 1px solid #2a374b;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    margin-bottom: 14px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.10);
+}
+
+
+.custom-card-title {
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+
+.custom-card-text {
+    color: #b8c4d6;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-top: 8px;
+}
+
+
+.custom-card strong {
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   8. PERSONA BADGES
+   ============================================================ */
+
+.persona-badge {
+    display: inline-block;
+
+    padding: 6px 11px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.3px;
+
+    margin-bottom: 8px;
+}
+
+
+/* Champions */
+
+.badge-champion {
+    background-color:
+        rgba(245, 158, 11, 0.16);
+
+    color: #fbbf24;
+}
+
+
+/* Regular */
+
+.badge-regular {
+    background-color:
+        rgba(59, 130, 246, 0.16);
+
+    color: #60a5fa;
+}
+
+
+/* Promising */
+
+.badge-promising {
+    background-color:
+        rgba(34, 197, 94, 0.16);
+
+    color: #4ade80;
+}
+
+
+/* Inactive */
+
+.badge-inactive {
+    background-color:
+        rgba(239, 68, 68, 0.16);
+
+    color: #fb7185;
+}
+
+
+/* ============================================================
+   9. STREAMLIT ALERT BOXES
+   ============================================================ */
+
+div[data-testid="stAlert"] {
+    border-radius: 14px !important;
+
+    padding-top: 8px;
+
+    padding-bottom: 8px;
+}
+
+
+/*
+   Streamlit success/info/warning boxes often use
+   light backgrounds. Therefore text inside them must
+   remain DARK instead of inheriting our global light text.
+*/
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] li,
+div[data-testid="stAlert"] strong,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] h1,
+div[data-testid="stAlert"] h2,
+div[data-testid="stAlert"] h3,
+div[data-testid="stAlert"] h4 {
+    color: #172033 !important;
+}
+
+
+/* ============================================================
+   10. BUTTONS
+   ============================================================ */
+
+.stButton > button {
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    min-height: 46px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.stButton > button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.20);
+}
+
+
+/* ============================================================
+   11. SELECTBOX
+   ============================================================ */
+
+div[data-baseweb="select"] > div {
+    border-radius: 10px;
+}
+
+
+/* Selected value */
+
+div[data-baseweb="select"] span {
+    color: #f8fafc;
+}
+
+
+/* ============================================================
+   12. NUMBER / TEXT INPUTS
+   ============================================================ */
+
+div[data-baseweb="input"] > div {
+    border-radius: 10px;
+}
+
+div[data-baseweb="input"] input {
+    color: #f8fafc !important;
+}
+
+
+/* ============================================================
+   13. DATAFRAMES
+   ============================================================ */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid #2a374b;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   14. EXPANDERS
+   ============================================================ */
+
+details {
+    border-radius: 12px !important;
+
+    border-color: #2a374b !important;
+}
+
+
+details summary {
+    color: #f8fafc !important;
+
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   15. CAPTIONS
+   ============================================================ */
+
+div[data-testid="stCaptionContainer"] p {
+    color: #94a3b8 !important;
+}
+
+
+/* ============================================================
+   16. DIVIDERS
+   ============================================================ */
+
+hr {
+    border-color: #2a374b !important;
+
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   17. PLOTLY CHART CONTAINER
+   ============================================================ */
+
+div[data-testid="stPlotlyChart"] {
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   18. PLOTLY TITLES
+   ============================================================ */
+
+.js-plotly-plot .gtitle {
+    fill: #ffffff !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* ============================================================
+   19. PLOTLY AXIS TICK LABELS
+   ============================================================ */
+
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text {
+    fill: #cbd5e1 !important;
+}
+
+
+/* ============================================================
+   20. PLOTLY AXIS TITLES
+   ============================================================ */
+
+.js-plotly-plot .xtitle,
+.js-plotly-plot .ytitle {
+    fill: #cbd5e1 !important;
+}
+
+
+/* ============================================================
+   21. PLOTLY LEGEND
+   ============================================================ */
+
+.js-plotly-plot .legendtext {
+    fill: #e2e8f0 !important;
+}
+
+
+/* ============================================================
+   22. PLOTLY GRID LINES
+   ============================================================ */
+
+/*
+   These make horizontal and vertical graph grid lines
+   considerably more visible against the navy background.
+*/
+
+.js-plotly-plot .gridlayer path {
+    stroke:
+        rgba(148, 163, 184, 0.30) !important;
+
+    stroke-width: 1px !important;
+}
+
+
+/* ============================================================
+   23. PLOTLY ZERO LINES
+   ============================================================ */
+
+.js-plotly-plot .zerolinelayer path {
+    stroke:
+        rgba(203, 213, 225, 0.50) !important;
+
+    stroke-width: 1.2px !important;
+}
+
+
+/* ============================================================
+   24. PLOTLY AXIS LINES
+   ============================================================ */
+
+.js-plotly-plot .xlines-above path,
+.js-plotly-plot .ylines-above path {
+    stroke:
+        rgba(203, 213, 225, 0.50) !important;
+}
+
+
+/* ============================================================
+   25. PLOTLY SCATTER POINT VISIBILITY
+   ============================================================ */
+
+.js-plotly-plot .scatterlayer .point {
+    stroke: rgba(255, 255, 255, 0.45);
+
+    stroke-width: 0.6px;
+}
+
+
+/* ============================================================
+   26. PLOTLY MODEBAR
+   ============================================================ */
+
+.js-plotly-plot .modebar {
+    background:
+        rgba(17, 24, 39, 0.85) !important;
+
+    border-radius: 8px;
+}
+
+
+.js-plotly-plot .modebar-btn path {
+    fill: #94a3b8 !important;
+}
+
+
+.js-plotly-plot .modebar-btn:hover path {
+    fill: #ffffff !important;
+}
+
+
+/* ============================================================
+   27. MARKDOWN LINKS
+   ============================================================ */
+
+a {
+    color: #818cf8 !important;
+}
+
+a:hover {
+    color: #a5b4fc !important;
+}
+
+
+/* ============================================================
+   28. TOOLTIP / HELP ICON
+   ============================================================ */
+
+[data-testid="stTooltipIcon"] {
+    color: #94a3b8 !important;
+}
+
+
+/* ============================================================
+   29. SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #0b1220;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+
+    border-radius: 10px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+
+/* ============================================================
+   30. MOBILE / SMALL SCREEN RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .dashboard-title {
+        font-size: 30px;
+    }
+
+
+    .dashboard-hero {
+        padding: 24px;
+    }
+
+
+    .dashboard-subtitle {
+        font-size: 15px;
+    }
+
+
+    div[data-testid="stMetric"] {
+        min-height: 110px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-title {
+        font-size: 26px;
+    }
+
+
+    .dashboard-hero {
+        padding: 20px;
+    }
+
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+}

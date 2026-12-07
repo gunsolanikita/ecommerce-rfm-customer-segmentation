@@ -1,8 +1,9 @@
-import streamlit as st
+import sys
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
-from pathlib import Path
-import sys
+import streamlit as st
 
 
 # ============================================================
@@ -30,25 +31,17 @@ st.set_page_config(
 
 
 # ============================================================
-# 3. CUSTOM CSS
+# 3. LOAD CUSTOM CSS
 # ============================================================
 
-st.markdown(
-    """
-    <style>
-    .main-title {
-        font-size: 34px;
-        font-weight: 700;
-    }
+CSS_PATH = Path(__file__).resolve().parent / "styles.css"
 
-    .subtitle {
-        font-size: 17px;
-        color: #808080;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+if CSS_PATH.exists():
+    with open(CSS_PATH, "r", encoding="utf-8") as css_file:
+        st.markdown(
+            f"<style>{css_file.read()}</style>",
+            unsafe_allow_html=True
+        )
 
 
 # ============================================================
@@ -150,7 +143,140 @@ except Exception as error:
 
 
 # ============================================================
-# 6. PERSONA INFORMATION
+# 6. HELPER FUNCTIONS
+# ============================================================
+
+def hero(eyebrow, title, subtitle):
+
+    st.markdown(
+        '<div class="dashboard-hero">'
+        f'<div class="dashboard-eyebrow">{eyebrow}</div>'
+        f'<div class="dashboard-title">{title}</div>'
+        f'<div class="dashboard-subtitle">{subtitle}</div>'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+
+def section_label(text):
+
+    st.markdown(
+        f'<div class="section-label">{text}</div>',
+        unsafe_allow_html=True
+    )
+
+
+def persona_badge(text, css_class):
+
+    st.markdown(
+        f'<div class="persona-badge {css_class}">{text}</div>',
+        unsafe_allow_html=True
+    )
+
+
+def style_chart(fig):
+
+    fig.update_layout(
+
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+
+        font=dict(
+            color="#E2E8F0",
+            size=14
+        ),
+
+        title=dict(
+            font=dict(
+                color="#FFFFFF",
+                size=20
+            )
+        ),
+
+        legend=dict(
+            font=dict(
+                color="#E2E8F0",
+                size=13
+            )
+        ),
+
+        legend_title_text="",
+
+        margin=dict(
+            l=75,
+            r=40,
+            t=70,
+            b=75
+        )
+    )
+
+    # X AXIS
+    fig.update_xaxes(
+
+        title_font=dict(
+            color="#E2E8F0",
+            size=15
+        ),
+
+        tickfont=dict(
+            color="#CBD5E1",
+            size=13
+        ),
+
+        showgrid=True,
+        gridcolor="rgba(203,213,225,0.35)",
+        gridwidth=1,
+
+        zeroline=True,
+        zerolinecolor="#64748B",
+        zerolinewidth=2,
+
+        showline=True,
+        linecolor="#64748B",
+        linewidth=2,
+
+        ticks="outside",
+        tickcolor="#94A3B8",
+        tickwidth=2,
+        ticklen=6
+    )
+
+    # Y AXIS
+    fig.update_yaxes(
+
+        title_font=dict(
+            color="#E2E8F0",
+            size=15
+        ),
+
+        tickfont=dict(
+            color="#CBD5E1",
+            size=13
+        ),
+
+        showgrid=True,
+        gridcolor="rgba(203,213,225,0.35)",
+        gridwidth=1,
+
+        zeroline=True,
+        zerolinecolor="#64748B",
+        zerolinewidth=2,
+
+        showline=True,
+        linecolor="#64748B",
+        linewidth=2,
+
+        ticks="outside",
+        tickcolor="#94A3B8",
+        tickwidth=2,
+        ticklen=6
+    )
+
+    return fig
+
+
+# ============================================================
+# 7. PERSONA INFORMATION
 # ============================================================
 
 persona_info = {
@@ -254,23 +380,25 @@ persona_info = {
 
 
 # ============================================================
-# 7. SIDEBAR
+# 8. SIDEBAR
 # ============================================================
 
-st.sidebar.title(
-    "🛒 Customer Intelligence"
-)
-
-st.sidebar.caption(
-    "E-Commerce RFM Segmentation System"
+st.sidebar.markdown(
+    '<div style="font-size:1.35rem;font-weight:800;color:#f8fafc;">'
+    '◈ Customer Intelligence'
+    '</div>'
+    '<div style="color:#94a3b8;font-size:0.82rem;'
+    'margin-top:4px;margin-bottom:12px;">'
+    'E-Commerce Analytics Platform'
+    '</div>',
+    unsafe_allow_html=True
 )
 
 st.sidebar.divider()
 
+
 page = st.sidebar.radio(
-
     "NAVIGATION",
-
     [
         "🏠 Overview",
         "📊 RFM Analysis",
@@ -283,44 +411,91 @@ page = st.sidebar.radio(
     ]
 )
 
+
 st.sidebar.divider()
 
 st.sidebar.markdown(
-    """
-    **Technology Stack**
-
-    - Python
-    - Pandas
-    - NumPy
-    - Scikit-learn
-    - K-Means
-    - Plotly
-    - Streamlit
-    """
+    "### 🤖 ML Model"
 )
+
+st.sidebar.success(
+    "● MODEL READY"
+)
+
+st.sidebar.caption(
+    "K-Means Clustering"
+)
+
+st.sidebar.caption(
+    "4 Customer Segments"
+)
+
+st.sidebar.caption(
+    "Recency • Frequency • Monetary"
+)
+
+st.sidebar.divider()
+
+
+with st.sidebar.expander(
+    "⚙️ Technology Stack"
+):
+
+    st.markdown(
+        """
+**Machine Learning**
+- Scikit-learn
+- K-Means
+- StandardScaler
+
+**Data**
+- Python
+- Pandas
+- NumPy
+
+**Visualization**
+- Plotly
+
+**Application**
+- Streamlit
+        """
+    )
+
 
 st.sidebar.divider()
 
 st.sidebar.caption(
-    "RFM Customer Segmentation Project"
+    "RFM Customer Segmentation & Persona Discovery"
 )
 
 
 # ============================================================
-# 8. COMMON METRICS
+# 9. COMMON METRICS
 # ============================================================
 
-total_customers = df["CustomerID"].nunique()
+total_customers = df[
+    "CustomerID"
+].nunique()
 
-avg_recency = df["Recency"].mean()
+avg_recency = df[
+    "Recency"
+].mean()
 
-avg_frequency = df["Frequency"].mean()
+avg_frequency = df[
+    "Frequency"
+].mean()
 
-avg_monetary = df["Monetary"].mean()
+avg_monetary = df[
+    "Monetary"
+].mean()
 
-total_revenue = df["Monetary"].sum()
+total_revenue = df[
+    "Monetary"
+].sum()
 
-total_segments = df["Cluster"].nunique()
+total_segments = df[
+    "Cluster"
+].nunique()
 
 
 # ============================================================
@@ -329,35 +504,42 @@ total_segments = df["Cluster"].nunique()
 
 if page == "🏠 Overview":
 
-    st.title(
-        "🛒 E-Commerce Customer Intelligence"
+    hero(
+        "CUSTOMER INTELLIGENCE PLATFORM",
+
+        "Understand your customers.<br>"
+        "Grow with better decisions.",
+
+        "Transform e-commerce purchasing behaviour into "
+        "meaningful customer segments using RFM analysis "
+        "and machine learning."
     )
 
-    st.markdown(
-        """
-        <p class="subtitle">
-        RFM Customer Segmentation & Persona Discovery
-        using Machine Learning
-        </p>
-        """,
-        unsafe_allow_html=True
-    )
 
-    st.write(
-        """
-        This application analyzes historical e-commerce
-        purchasing behaviour and discovers meaningful customer
-        segments using **RFM Analysis** and **K-Means Clustering**.
-        """
+    section_label(
+        "EXECUTIVE OVERVIEW"
     )
-
-    st.divider()
 
     st.subheader(
-        "📊 Business Overview"
+        "Business Performance"
     )
 
+
+    champion_count = len(
+        df[
+            df["Persona"] == "Champions"
+        ]
+    )
+
+    champion_percentage = (
+        champion_count
+        / total_customers
+        * 100
+    )
+
+
     col1, col2, col3, col4 = st.columns(4)
+
 
     col1.metric(
         "👥 Total Customers",
@@ -365,39 +547,59 @@ if page == "🏠 Overview":
     )
 
     col2.metric(
-        "📅 Avg. Recency",
-        f"{avg_recency:.1f} days"
+        "💰 Customer Spending",
+        f"£{total_revenue:,.0f}"
     )
 
     col3.metric(
-        "🛍️ Avg. Frequency",
-        f"{avg_frequency:.1f} orders"
+        "💎 Champions",
+        f"{champion_count:,}",
+        f"{champion_percentage:.1f}% of customers"
     )
 
     col4.metric(
-        "💰 Avg. Customer Spend",
-        f"£{avg_monetary:,.2f}"
-    )
-
-    st.divider()
-
-    col1, col2 = st.columns(2)
-
-    col1.metric(
-        "💰 Total Customer Spending",
-        f"£{total_revenue:,.2f}"
-    )
-
-    col2.metric(
         "🎯 Customer Segments",
         total_segments
     )
 
+
+    st.write("")
+
+
+    col1, col2, col3 = st.columns(3)
+
+
+    col1.metric(
+        "📅 Average Recency",
+        f"{avg_recency:.1f} days"
+    )
+
+    col2.metric(
+        "🛍️ Average Frequency",
+        f"{avg_frequency:.1f} orders"
+    )
+
+    col3.metric(
+        "💷 Average Customer Value",
+        f"£{avg_monetary:,.2f}"
+    )
+
+
     st.divider()
 
-    st.subheader(
-        "👥 Customer Segment Distribution"
+
+    # --------------------------------------------------------
+    # CUSTOMER PORTFOLIO
+    # --------------------------------------------------------
+
+    section_label(
+        "CUSTOMER PORTFOLIO"
     )
+
+    st.subheader(
+        "How is our customer base distributed?"
+    )
+
 
     segment_counts = (
         df["Persona"]
@@ -414,39 +616,84 @@ if page == "🏠 Overview":
         segment_counts["Customers"]
         / total_customers
         * 100
-    ).round(2)
+    ).round(1)
 
-    fig = px.bar(
-        segment_counts,
-        x="Persona",
-        y="Customers",
-        color="Persona",
-        text="Customers",
-        title="Customers by Persona"
+
+    chart_col1, chart_col2 = st.columns(
+        [1.6, 1]
     )
 
-    fig.update_traces(
-        textposition="outside"
-    )
 
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
+    with chart_col1:
 
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        st.subheader(
-            "Segment Share"
+        fig = px.bar(
+            segment_counts,
+            x="Persona",
+            y="Customers",
+            color="Persona",
+            text="Customers",
+            title="Customer Distribution by Segment"
         )
+
+        fig.update_traces(
+            textposition="outside"
+        )
+
+        fig = style_chart(
+            fig
+        )
+
+        fig.update_layout(
+            showlegend=False
+        )
+
+        fig.update_xaxes(
+            title=""
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+
+    with chart_col2:
 
         fig_pie = px.pie(
             segment_counts,
             names="Persona",
             values="Customers",
-            hole=0.45
+            hole=0.60,
+            title="Customer Mix"
+        )
+
+        fig_pie.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+
+            font=dict(
+                color="#E2E8F0",
+                size=13
+            ),
+
+            title=dict(
+                font=dict(
+                    color="#FFFFFF",
+                    size=20
+                )
+            ),
+
+            legend=dict(
+                font=dict(
+                    color="#E2E8F0"
+                )
+            ),
+
+            legend_title_text=""
+        )
+
+        fig_pie.update_traces(
+            textposition="inside",
+            textinfo="percent"
         )
 
         st.plotly_chart(
@@ -454,17 +701,165 @@ if page == "🏠 Overview":
             use_container_width=True
         )
 
-    with col2:
+
+    st.divider()
+
+
+    # --------------------------------------------------------
+    # SEGMENT SNAPSHOT
+    # --------------------------------------------------------
+
+    section_label(
+        "SEGMENT SNAPSHOT"
+    )
+
+    st.subheader(
+        "Meet your customer segments"
+    )
+
+
+    champions = df[
+        df["Persona"] == "Champions"
+    ]
+
+    regular = df[
+        df["Persona"] == "Regular Customers"
+    ]
+
+    promising = df[
+        df["Persona"] == "New / Promising"
+    ]
+
+    inactive = df[
+        df["Persona"] == "Inactive / Lost"
+    ]
+
+
+    col1, col2 = st.columns(2)
+
+
+    with col1:
+
+        persona_badge(
+            "💎 CHAMPIONS",
+            "badge-champion"
+        )
 
         st.subheader(
-            "Segment Summary"
+            f"{len(champions):,} high-value customers"
         )
 
-        st.dataframe(
-            segment_counts,
-            use_container_width=True,
-            hide_index=True
+        st.metric(
+            "Average Spending",
+            f"£{champions['Monetary'].mean():,.0f}"
         )
+
+        st.caption(
+            f"Average Frequency: "
+            f"{champions['Frequency'].mean():.1f} orders"
+        )
+
+
+    with col2:
+
+        persona_badge(
+            "❤️ REGULAR CUSTOMERS",
+            "badge-regular"
+        )
+
+        st.subheader(
+            f"{len(regular):,} repeat customers"
+        )
+
+        st.metric(
+            "Average Spending",
+            f"£{regular['Monetary'].mean():,.0f}"
+        )
+
+        st.caption(
+            f"Average Frequency: "
+            f"{regular['Frequency'].mean():.1f} orders"
+        )
+
+
+    st.write("")
+
+
+    col1, col2 = st.columns(2)
+
+
+    with col1:
+
+        persona_badge(
+            "🌱 NEW / PROMISING",
+            "badge-promising"
+        )
+
+        st.subheader(
+            f"{len(promising):,} growth opportunities"
+        )
+
+        st.metric(
+            "Average Spending",
+            f"£{promising['Monetary'].mean():,.0f}"
+        )
+
+        st.caption(
+            f"Average Recency: "
+            f"{promising['Recency'].mean():.0f} days"
+        )
+
+
+    with col2:
+
+        persona_badge(
+            "💤 INACTIVE / LOST",
+            "badge-inactive"
+        )
+
+        st.subheader(
+            f"{len(inactive):,} reactivation opportunities"
+        )
+
+        st.metric(
+            "Average Spending",
+            f"£{inactive['Monetary'].mean():,.0f}"
+        )
+
+        st.caption(
+            f"Average Recency: "
+            f"{inactive['Recency'].mean():.0f} days"
+        )
+
+
+    st.divider()
+
+
+    inactive_percentage = (
+        len(inactive)
+        / total_customers
+        * 100
+    )
+
+
+    section_label(
+        "KEY BUSINESS INSIGHT"
+    )
+
+    st.subheader(
+        "Customer retention is a major opportunity"
+    )
+
+    st.info(
+        f"""
+**{inactive_percentage:.1f}% of customers belong to the
+Inactive / Lost segment.**
+
+Targeted re-engagement campaigns could help recover part
+of this customer base, while Champions should receive
+retention-focused experiences.
+        """
+    )
 
 
 # ============================================================
@@ -473,20 +868,28 @@ if page == "🏠 Overview":
 
 elif page == "📊 RFM Analysis":
 
-    st.title(
-        "📊 RFM Analysis"
+    hero(
+        "BEHAVIORAL ANALYTICS",
+
+        "Understand customer behaviour.",
+
+        "Explore Recency, Frequency and Monetary value "
+        "to understand customer purchasing behaviour "
+        "before segmentation."
     )
 
-    st.write(
-        """
-        RFM analysis summarizes customer purchasing behaviour
-        using three important dimensions.
-        """
+
+    section_label(
+        "RFM FRAMEWORK"
     )
 
-    st.divider()
+    st.subheader(
+        "Three dimensions of customer value"
+    )
+
 
     col1, col2, col3 = st.columns(3)
+
 
     with col1:
 
@@ -502,6 +905,7 @@ elif page == "📊 RFM Analysis":
             "Lower Recency = More recent customer"
         )
 
+
     with col2:
 
         st.subheader(
@@ -515,6 +919,7 @@ elif page == "📊 RFM Analysis":
         st.info(
             "Higher Frequency = More repeat orders"
         )
+
 
     with col3:
 
@@ -530,7 +935,14 @@ elif page == "📊 RFM Analysis":
             "Higher Monetary = Greater spending"
         )
 
+
     st.divider()
+
+
+    section_label(
+        "FEATURE EXPLORER"
+    )
+
 
     feature = st.selectbox(
         "Select RFM Feature",
@@ -541,6 +953,7 @@ elif page == "📊 RFM Analysis":
         ]
     )
 
+
     fig = px.histogram(
         df,
         x=feature,
@@ -549,14 +962,20 @@ elif page == "📊 RFM Analysis":
         title=f"Distribution of {feature}"
     )
 
+    fig = style_chart(
+        fig
+    )
+
     st.plotly_chart(
         fig,
         use_container_width=True
     )
 
+
     st.subheader(
         "Outlier Analysis"
     )
+
 
     box_fig = px.box(
         df,
@@ -565,14 +984,20 @@ elif page == "📊 RFM Analysis":
         title=f"{feature} Box Plot"
     )
 
+    box_fig = style_chart(
+        box_fig
+    )
+
     st.plotly_chart(
         box_fig,
         use_container_width=True
     )
 
+
     st.subheader(
         "RFM Statistical Summary"
     )
+
 
     stats = df[
         [
@@ -581,6 +1006,7 @@ elif page == "📊 RFM Analysis":
             "Monetary"
         ]
     ].describe()
+
 
     st.dataframe(
         stats,
@@ -594,87 +1020,209 @@ elif page == "📊 RFM Analysis":
 
 elif page == "🤖 Customer Segmentation":
 
-    st.title(
-        "🤖 Customer Segmentation"
+    hero(
+        "MACHINE LEARNING SEGMENTATION",
+
+        "Discover behavioral customer groups.",
+
+        "K-Means clustering identifies customers with "
+        "similar Recency, Frequency and Monetary behaviour "
+        "and transforms thousands of customers into "
+        "meaningful segments."
     )
 
-    st.write(
-        """
-        Customers were grouped using **K-Means Clustering**
-        based on their Recency, Frequency and Monetary
-        purchasing behaviour.
-        """
+
+    section_label(
+        "MODEL OVERVIEW"
     )
 
-    st.divider()
+    st.subheader(
+        "Customer segmentation model"
+    )
+
 
     col1, col2, col3 = st.columns(3)
 
+
     col1.metric(
-        "Algorithm",
+        "🤖 Algorithm",
         "K-Means"
     )
 
     col2.metric(
-        "Clusters",
+        "🎯 Clusters",
         total_segments
     )
 
     col3.metric(
-        "Learning Type",
+        "🧠 Learning Type",
         "Unsupervised"
     )
 
+
     st.divider()
+
+
+    section_label(
+        "CLUSTER VISUALIZATION"
+    )
+
+
+    # --------------------------------------------------------
+    # FREQUENCY VS MONETARY
+    # --------------------------------------------------------
 
     st.subheader(
         "Frequency vs Monetary"
     )
+
 
     fig = px.scatter(
         df,
         x="Frequency",
         y="Monetary",
         color="Persona",
+
         hover_data=[
             "CustomerID",
             "Recency",
             "Cluster"
         ],
+
         log_x=True,
         log_y=True,
+
         title="K-Means Customer Segments"
     )
+
+
+    # Make scatter points easier to see
+    fig.update_traces(
+        marker=dict(
+            size=8,
+            opacity=0.80,
+            line=dict(
+                width=0.8,
+                color="white"
+            )
+        )
+    )
+
+
+    fig = style_chart(
+        fig
+    )
+
+
+    # Cleaner logarithmic Frequency labels
+    fig.update_xaxes(
+        tickvals=[
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200
+        ],
+
+        ticktext=[
+            "1",
+            "2",
+            "5",
+            "10",
+            "20",
+            "50",
+            "100",
+            "200"
+        ]
+    )
+
+
+    # Cleaner Monetary labels
+    fig.update_yaxes(
+        tickvals=[
+            100,
+            500,
+            1000,
+            5000,
+            10000,
+            50000
+        ],
+
+        ticktext=[
+            "£100",
+            "£500",
+            "£1K",
+            "£5K",
+            "£10K",
+            "£50K"
+        ]
+    )
+
 
     st.plotly_chart(
         fig,
         use_container_width=True
     )
 
+
+    # --------------------------------------------------------
+    # RECENCY VS FREQUENCY
+    # --------------------------------------------------------
+
     st.subheader(
         "Recency vs Frequency"
     )
+
 
     fig2 = px.scatter(
         df,
         x="Recency",
         y="Frequency",
         color="Persona",
+
         hover_data=[
             "CustomerID",
             "Monetary"
         ],
+
         title="Customer Purchasing Behaviour"
     )
+
+
+    fig2.update_traces(
+        marker=dict(
+            size=8,
+            opacity=0.80,
+            line=dict(
+                width=0.8,
+                color="white"
+            )
+        )
+    )
+
+
+    fig2 = style_chart(
+        fig2
+    )
+
 
     st.plotly_chart(
         fig2,
         use_container_width=True
     )
 
+
+    # --------------------------------------------------------
+    # CLUSTER SUMMARY
+    # --------------------------------------------------------
+
     st.subheader(
         "Cluster Summary"
     )
+
 
     cluster_summary = (
         df.groupby(
@@ -688,14 +1236,17 @@ elif page == "🤖 Customer Segmentation":
                 "CustomerID",
                 "count"
             ),
+
             Avg_Recency=(
                 "Recency",
                 "mean"
             ),
+
             Avg_Frequency=(
                 "Frequency",
                 "mean"
             ),
+
             Avg_Monetary=(
                 "Monetary",
                 "mean"
@@ -704,6 +1255,7 @@ elif page == "🤖 Customer Segmentation":
         .round(2)
         .reset_index()
     )
+
 
     st.dataframe(
         cluster_summary,
@@ -718,210 +1270,148 @@ elif page == "🤖 Customer Segmentation":
 
 elif page == "📈 Model Insights":
 
-    st.title(
-        "📈 Machine Learning Model Insights"
+    hero(
+        "MODEL TRANSPARENCY",
+
+        "How does the model work?",
+
+        "Explore the machine learning pipeline, preprocessing "
+        "decisions, cluster evaluation and reasoning behind "
+        "the final customer segmentation model."
     )
 
-    st.write(
-        """
-        This section explains how the customer segmentation
-        model was developed and evaluated.
-        """
+
+    section_label(
+        "MODEL SUMMARY"
     )
+
+
+    st.subheader(
+        "Segmentation at a glance"
+    )
+
+
+    col1, col2, col3, col4 = st.columns(4)
+
+
+    col1.metric(
+        "🤖 Algorithm",
+        "K-Means"
+    )
+
+    col2.metric(
+        "🎯 Final K",
+        "4"
+    )
+
+    col3.metric(
+        "📊 Features",
+        "3 RFM"
+    )
+
+    col4.metric(
+        "🧠 Learning",
+        "Unsupervised"
+    )
+
 
     st.divider()
 
+
     # --------------------------------------------------------
-    # ML PIPELINE
+    # PIPELINE
     # --------------------------------------------------------
 
-    st.subheader(
-        "🔄 Machine Learning Pipeline"
+    section_label(
+        "MACHINE LEARNING PIPELINE"
     )
+
+    st.subheader(
+        "From transactions to personas"
+    )
+
 
     st.markdown(
         """
-        ### 1. Transaction Data
-        Historical e-commerce purchase records.
+### 1. Transaction Data
+Historical e-commerce purchase records.
 
-        ↓
+↓
 
-        ### 2. Data Cleaning
-        - Missing Customer IDs removed
-        - Duplicate rows removed
-        - Cancelled transactions excluded
-        - Invalid quantities removed
-        - Invalid prices removed
+### 2. Data Cleaning
 
-        ↓
+- Missing Customer IDs removed
+- Duplicate rows removed
+- Cancelled transactions excluded
+- Invalid quantities removed
+- Invalid prices removed
 
-        ### 3. RFM Feature Engineering
-        Customer behaviour represented using:
+↓
 
-        - **Recency**
-        - **Frequency**
-        - **Monetary**
+### 3. RFM Feature Engineering
 
-        ↓
+- **Recency**
+- **Frequency**
+- **Monetary**
 
-        ### 4. Log Transformation
-        `log(1 + x)` was applied to reduce skewness
-        and the influence of extreme values.
+↓
 
-        ↓
+### 4. Log Transformation
 
-        ### 5. StandardScaler
-        RFM features were standardized before clustering.
+`log(1 + x)` reduces skewness and limits the
+influence of extreme values.
 
-        ↓
+↓
 
-        ### 6. K-Means Clustering
-        Customers were grouped based on similarities in
-        purchasing behaviour.
+### 5. StandardScaler
 
-        ↓
+Features are placed on comparable scales.
 
-        ### 7. Persona Discovery
-        Numerical clusters were interpreted and converted
-        into meaningful business personas.
+↓
+
+### 6. K-Means Clustering
+
+Customers are grouped by behavioral similarity.
+
+↓
+
+### 7. Persona Discovery
+
+Clusters are interpreted as actionable
+customer personas.
         """
     )
+
 
     st.divider()
 
+
     # --------------------------------------------------------
-    # WHY UNSUPERVISED LEARNING
+    # MODEL EVALUATION
     # --------------------------------------------------------
+
+    section_label(
+        "MODEL EVALUATION"
+    )
 
     st.subheader(
-        "Why Unsupervised Learning?"
+        "How was K selected?"
     )
 
-    st.write(
-        """
-        The original dataset does not contain predefined
-        customer segment labels.
-
-        Therefore, customer segmentation is an
-        **unsupervised learning problem**.
-
-        K-Means discovers customer groups directly from
-        purchasing behaviour.
-        """
+    st.caption(
+        "Multiple values of K were evaluated using "
+        "both inertia and Silhouette Score."
     )
 
-    st.divider()
-
-    # --------------------------------------------------------
-    # WHY K-MEANS
-    # --------------------------------------------------------
-
-    st.subheader(
-        "Why K-Means?"
-    )
-
-    st.write(
-        """
-        K-Means groups numerical observations based on
-        similarity.
-
-        Each customer is assigned to the nearest cluster
-        centroid, and the algorithm attempts to minimize
-        within-cluster variation.
-        """
-    )
-
-    st.divider()
-
-    # --------------------------------------------------------
-    # WHY LOG TRANSFORMATION
-    # --------------------------------------------------------
-
-    st.subheader(
-        "Why Log Transformation?"
-    )
-
-    st.write(
-        """
-        Frequency and Monetary values can be highly
-        right-skewed because a small number of customers
-        purchase much more frequently or spend much more
-        than typical customers.
-
-        A `log(1 + x)` transformation reduces this skewness
-        and limits the influence of extreme values.
-        """
-    )
-
-    st.divider()
-
-    # --------------------------------------------------------
-    # WHY STANDARD SCALER
-    # --------------------------------------------------------
-
-    st.subheader(
-        "Why Feature Scaling?"
-    )
-
-    st.write(
-        """
-        K-Means is a distance-based algorithm.
-
-        Monetary values can be much larger numerically than
-        Recency and Frequency.
-
-        **StandardScaler** places the transformed RFM
-        features on comparable scales so that one feature
-        does not dominate simply because of its numerical
-        magnitude.
-        """
-    )
-
-    st.divider()
-
-    # --------------------------------------------------------
-    # SELECTING K
-    # --------------------------------------------------------
-
-    st.subheader(
-        "🎯 Selecting the Number of Clusters"
-    )
-
-    st.write(
-        """
-        Different values of K were evaluated using two
-        complementary techniques:
-
-        **Elbow Method**
-
-        Measures how the within-cluster inertia decreases
-        as additional clusters are introduced.
-
-        **Silhouette Score**
-
-        Measures how well customers fit within their
-        assigned cluster relative to neighbouring clusters.
-
-        The final choice also considers whether the resulting
-        customer groups are meaningful and actionable.
-        """
-    )
-
-    # --------------------------------------------------------
-    # MODEL EVALUATION GRAPHS
-    # --------------------------------------------------------
-
-    st.subheader(
-        "📉 Model Evaluation"
-    )
 
     col1, col2 = st.columns(2)
 
-    with col1:
 
-        st.markdown(
-            "### Elbow Method"
-        )
+    # --------------------------------------------------------
+    # ELBOW METHOD
+    # --------------------------------------------------------
+
+    with col1:
 
         elbow_fig = px.line(
             evaluation_df,
@@ -931,67 +1421,122 @@ elif page == "📈 Model Insights":
             title="Elbow Method"
         )
 
+
+        # THICKER / BRIGHTER DATA LINE
+        elbow_fig.update_traces(
+
+            line=dict(
+                width=4
+            ),
+
+            marker=dict(
+                size=10,
+                line=dict(
+                    width=2,
+                    color="white"
+                )
+            )
+        )
+
+
+        elbow_fig = style_chart(
+            elbow_fig
+        )
+
+
         elbow_fig.update_xaxes(
             dtick=1,
             title="Number of Clusters (K)"
         )
 
+
         elbow_fig.update_yaxes(
             title="Inertia"
         )
+
 
         st.plotly_chart(
             elbow_fig,
             use_container_width=True
         )
 
-    with col2:
 
-        st.markdown(
-            "### Silhouette Score"
-        )
+    # --------------------------------------------------------
+    # SILHOUETTE SCORE
+    # --------------------------------------------------------
+
+    with col2:
 
         silhouette_fig = px.line(
             evaluation_df,
             x="K",
             y="SilhouetteScore",
             markers=True,
-            title="Silhouette Score by K"
+            title="Silhouette Score"
         )
+
+
+        # THICKER / BRIGHTER DATA LINE
+        silhouette_fig.update_traces(
+
+            line=dict(
+                width=4
+            ),
+
+            marker=dict(
+                size=10,
+                line=dict(
+                    width=2,
+                    color="white"
+                )
+            )
+        )
+
+
+        silhouette_fig = style_chart(
+            silhouette_fig
+        )
+
 
         silhouette_fig.update_xaxes(
             dtick=1,
             title="Number of Clusters (K)"
         )
 
+
         silhouette_fig.update_yaxes(
             title="Silhouette Score"
         )
+
 
         st.plotly_chart(
             silhouette_fig,
             use_container_width=True
         )
 
+
     # --------------------------------------------------------
-    # MODEL EVALUATION TABLE
+    # EVALUATION TABLE
     # --------------------------------------------------------
 
-    st.subheader(
-        "Model Evaluation Results"
+    display_evaluation = (
+        evaluation_df.copy()
     )
 
-    display_evaluation = evaluation_df.copy()
 
-    display_evaluation["Inertia"] = (
-        display_evaluation["Inertia"]
-        .round(2)
-    )
+    display_evaluation[
+        "Inertia"
+    ] = display_evaluation[
+        "Inertia"
+    ].round(2)
 
-    display_evaluation["SilhouetteScore"] = (
-        display_evaluation["SilhouetteScore"]
-        .round(4)
-    )
+
+    display_evaluation[
+        "SilhouetteScore"
+    ] = display_evaluation[
+        "SilhouetteScore"
+    ].round(4)
+
 
     st.dataframe(
         display_evaluation,
@@ -999,15 +1544,15 @@ elif page == "📈 Model Insights":
         hide_index=True
     )
 
-    # --------------------------------------------------------
-    # FINAL K
-    # --------------------------------------------------------
 
-    selected_k = 4
+    # --------------------------------------------------------
+    # FINAL MODEL
+    # --------------------------------------------------------
 
     selected_result = evaluation_df[
-        evaluation_df["K"] == selected_k
+        evaluation_df["K"] == 4
     ]
+
 
     if not selected_result.empty:
 
@@ -1023,15 +1568,18 @@ elif page == "📈 Model Insights":
             ].iloc[0]
         )
 
+
         st.subheader(
-            "🎯 Final Model Selection"
+            "Final Model Selection"
         )
+
 
         col1, col2, col3 = st.columns(3)
 
+
         col1.metric(
             "Selected K",
-            selected_k
+            "4"
         )
 
         col2.metric(
@@ -1044,61 +1592,15 @@ elif page == "📈 Model Insights":
             f"{selected_inertia:.2f}"
         )
 
+
         st.success(
             """
-            **Final Model: K = 4**
+**Final Model: K = 4**
 
-            Four clusters were selected after considering
-            the Elbow Method, Silhouette Score and the
-            business interpretability of the resulting
-            customer groups.
+The final segmentation balances statistical cluster
+quality with meaningful business interpretation.
             """
         )
-
-    st.divider()
-
-    # --------------------------------------------------------
-    # FINAL CLUSTER SUMMARY
-    # --------------------------------------------------------
-
-    st.subheader(
-        "Final Customer Segments"
-    )
-
-    cluster_summary = (
-        df.groupby(
-            [
-                "Cluster",
-                "Persona"
-            ]
-        )
-        .agg(
-            Customers=(
-                "CustomerID",
-                "count"
-            ),
-            Avg_Recency=(
-                "Recency",
-                "mean"
-            ),
-            Avg_Frequency=(
-                "Frequency",
-                "mean"
-            ),
-            Avg_Monetary=(
-                "Monetary",
-                "mean"
-            )
-        )
-        .round(2)
-        .reset_index()
-    )
-
-    st.dataframe(
-        cluster_summary,
-        use_container_width=True,
-        hide_index=True
-    )
 
 
 # ============================================================
@@ -1107,82 +1609,180 @@ elif page == "📈 Model Insights":
 
 elif page == "👥 Customer Personas":
 
-    st.title(
-        "👥 Customer Persona Discovery"
+    hero(
+        "PERSONA DISCOVERY",
+
+        "From clusters to customers.",
+
+        "Translate numerical K-Means clusters into meaningful "
+        "customer personas that businesses can understand "
+        "and act on."
     )
 
-    st.write(
-        """
-        The numerical K-Means clusters were analyzed using
-        their RFM characteristics and converted into
-        understandable customer personas.
-        """
+
+    section_label(
+        "CUSTOMER PORTFOLIO"
     )
+
+
+    st.subheader(
+        "Four behavioral personas"
+    )
+
+
+    champions = df[
+        df["Persona"] == "Champions"
+    ]
+
+    regular = df[
+        df["Persona"] == "Regular Customers"
+    ]
+
+    promising = df[
+        df["Persona"] == "New / Promising"
+    ]
+
+    inactive = df[
+        df["Persona"] == "Inactive / Lost"
+    ]
+
+
+    col1, col2, col3, col4 = st.columns(4)
+
+
+    col1.metric(
+        "💎 Champions",
+        f"{len(champions):,}",
+        f"{len(champions) / total_customers * 100:.1f}%"
+    )
+
+    col2.metric(
+        "❤️ Regular",
+        f"{len(regular):,}",
+        f"{len(regular) / total_customers * 100:.1f}%"
+    )
+
+    col3.metric(
+        "🌱 Promising",
+        f"{len(promising):,}",
+        f"{len(promising) / total_customers * 100:.1f}%"
+    )
+
+    col4.metric(
+        "💤 Inactive",
+        f"{len(inactive):,}",
+        f"{len(inactive) / total_customers * 100:.1f}%"
+    )
+
 
     st.divider()
 
-    for persona, info in persona_info.items():
+
+    persona_sections = [
+
+        (
+            "Champions",
+            "💎 CHAMPIONS",
+            "badge-champion",
+            "Your highest-value customers"
+        ),
+
+        (
+            "Regular Customers",
+            "❤️ REGULAR CUSTOMERS",
+            "badge-regular",
+            "The foundation of repeat business"
+        ),
+
+        (
+            "New / Promising",
+            "🌱 NEW / PROMISING",
+            "badge-promising",
+            "Customers with growth potential"
+        ),
+
+        (
+            "Inactive / Lost",
+            "💤 INACTIVE / LOST",
+            "badge-inactive",
+            "Your biggest reactivation opportunity"
+        )
+    ]
+
+
+    for (
+        persona_name,
+        badge_text,
+        badge_class,
+        headline
+    ) in persona_sections:
+
 
         persona_df = df[
-            df["Persona"] == persona
+            df["Persona"] == persona_name
         ]
 
-        if persona_df.empty:
-            continue
 
-        with st.container(
-            border=True
-        ):
+        info = persona_info[
+            persona_name
+        ]
 
-            st.subheader(
-                f"{info['emoji']} {persona}"
-            )
+
+        persona_badge(
+            badge_text,
+            badge_class
+        )
+
+
+        st.subheader(
+            headline
+        )
+
+
+        st.write(
+            info["description"]
+        )
+
+
+        col1, col2, col3, col4 = st.columns(4)
+
+
+        col1.metric(
+            "Customers",
+            f"{len(persona_df):,}"
+        )
+
+        col2.metric(
+            "Avg. Recency",
+            f"{persona_df['Recency'].mean():.1f} days"
+        )
+
+        col3.metric(
+            "Avg. Frequency",
+            f"{persona_df['Frequency'].mean():.1f}"
+        )
+
+        col4.metric(
+            "Avg. Spending",
+            f"£{persona_df['Monetary'].mean():,.0f}"
+        )
+
+
+        st.markdown(
+            "**Recommended Strategy**"
+        )
+
+
+        for action in info[
+            "strategy"
+        ]:
 
             st.write(
-                info["description"]
+                f"→ {action}"
             )
 
-            col1, col2, col3, col4 = st.columns(4)
 
-            col1.metric(
-                "Customers",
-                f"{len(persona_df):,}"
-            )
-
-            col2.metric(
-                "Avg. Recency",
-                f"{persona_df['Recency'].mean():.1f} days"
-            )
-
-            col3.metric(
-                "Avg. Frequency",
-                f"{persona_df['Frequency'].mean():.2f}"
-            )
-
-            col4.metric(
-                "Avg. Spending",
-                f"£{persona_df['Monetary'].mean():,.2f}"
-            )
-
-            st.markdown(
-                "**Characteristics**"
-            )
-
-            for characteristic in info["characteristics"]:
-
-                st.write(
-                    f"✓ {characteristic}"
-                )
-
-            st.markdown(
-                "**Recommended Strategy**"
-            )
-
-            for action in info["strategy"]:
-
-                st.write(
-                    f"→ {action}"
-                )
+        st.divider()
 
 
 # ============================================================
@@ -1191,18 +1791,26 @@ elif page == "👥 Customer Personas":
 
 elif page == "🔎 Customer Analyzer":
 
-    st.title(
-        "🔎 Individual Customer Analyzer"
+    hero(
+        "CUSTOMER 360",
+
+        "Understand every customer.",
+
+        "Explore an existing customer's purchasing behaviour, "
+        "RFM profile, discovered persona and recommended "
+        "marketing strategy."
     )
 
-    st.write(
-        """
-        Select an existing customer to analyze their RFM
-        purchasing behaviour and customer persona.
-        """
+
+    section_label(
+        "CUSTOMER LOOKUP"
     )
 
-    st.divider()
+
+    st.subheader(
+        "Select a customer"
+    )
+
 
     customer_ids = sorted(
         df["CustomerID"]
@@ -1210,33 +1818,87 @@ elif page == "🔎 Customer Analyzer":
         .unique()
     )
 
+
     customer_id = st.selectbox(
-        "Select Customer ID",
+        "Customer ID",
         customer_ids,
-        format_func=lambda x: str(
-            int(x)
+        format_func=lambda x: (
+            f"Customer #{int(x)}"
         )
     )
+
 
     customer = df[
         df["CustomerID"] == customer_id
     ].iloc[0]
 
+
     persona = customer[
         "Persona"
     ]
+
+    cluster = int(
+        customer[
+            "Cluster"
+        ]
+    )
+
 
     info = persona_info.get(
         persona
     )
 
-    st.divider()
+
+    if persona == "Champions":
+
+        persona_badge(
+            "💎 HIGH VALUE",
+            "badge-champion"
+        )
+
+
+    elif persona == "Regular Customers":
+
+        persona_badge(
+            "❤️ ESTABLISHED CUSTOMER",
+            "badge-regular"
+        )
+
+
+    elif persona == "New / Promising":
+
+        persona_badge(
+            "🌱 GROWTH POTENTIAL",
+            "badge-promising"
+        )
+
+
+    else:
+
+        persona_badge(
+            "💤 REACTIVATION",
+            "badge-inactive"
+        )
+
 
     st.subheader(
         f"Customer #{int(customer_id)}"
     )
 
+
+    st.write(
+        f"**{info['emoji'] if info else '👤'} "
+        f"{persona} • Cluster {cluster}**"
+    )
+
+
+    section_label(
+        "RFM PROFILE"
+    )
+
+
     col1, col2, col3 = st.columns(3)
+
 
     col1.metric(
         "📅 Recency",
@@ -1249,83 +1911,112 @@ elif page == "🔎 Customer Analyzer":
     )
 
     col3.metric(
-        "💰 Monetary",
+        "💰 Customer Value",
         f"£{customer['Monetary']:,.2f}"
     )
 
-    st.divider()
-
-    st.subheader(
-        "Customer Persona"
-    )
 
     if info:
 
-        st.success(
-            f"{info['emoji']} {persona}"
-        )
+        st.divider()
 
-        st.write(
-            info["description"]
-        )
 
-    st.write(
-        f"**Assigned Cluster:** "
-        f"{int(customer['Cluster'])}"
-    )
+        col1, col2 = st.columns(2)
 
-    st.divider()
 
-    if info:
+        with col1:
 
-        st.subheader(
-            "Customer Behaviour"
-        )
-
-        for characteristic in info["characteristics"]:
-
-            st.write(
-                f"✓ {characteristic}"
+            section_label(
+                "CUSTOMER INSIGHT"
             )
 
-        st.subheader(
-            "💡 Recommended Marketing Actions"
-        )
-
-        for action in info["strategy"]:
+            st.subheader(
+                "What does this profile mean?"
+            )
 
             st.write(
-                f"→ {action}"
+                info["description"]
             )
+
+            for characteristic in info[
+                "characteristics"
+            ]:
+
+                st.write(
+                    f"✓ {characteristic}"
+                )
+
+
+        with col2:
+
+            section_label(
+                "NEXT BEST ACTION"
+            )
+
+            st.subheader(
+                "Recommended strategy"
+            )
+
+            for action in info[
+                "strategy"
+            ]:
+
+                st.write(
+                    f"→ {action}"
+                )
 
 
 # ============================================================
-# PAGE 7: NEW CUSTOMER PREDICTION
+# PAGE 7: PREDICT CUSTOMER
 # ============================================================
 
 elif page == "🎯 Predict Customer":
 
-    st.title(
-        "🎯 New Customer Segment Predictor"
+    hero(
+        "LIVE MACHINE LEARNING",
+
+        "Predict a customer's segment.",
+
+        "Enter customer purchasing behaviour below. "
+        "The trained K-Means model will process the RFM "
+        "values and assign the customer to a learned segment."
     )
 
-    st.write(
-        """
-        Enter the RFM purchasing behaviour of a customer.
 
-        The saved preprocessing pipeline and trained
-        **K-Means model** will assign the customer to one
-        of the learned customer segments.
-        """
+    col1, col2, col3 = st.columns(3)
+
+
+    col1.metric(
+        "🤖 Model",
+        "K-Means"
     )
+
+    col2.metric(
+        "🎯 Segments",
+        "4"
+    )
+
+    col3.metric(
+        "⚡ Status",
+        "Ready"
+    )
+
 
     st.divider()
 
-    st.subheader(
-        "Enter Customer RFM Values"
+
+    section_label(
+        "CUSTOMER INPUT"
     )
 
+
+    st.subheader(
+        "Enter RFM behaviour"
+    )
+
+
     col1, col2, col3 = st.columns(3)
+
 
     with col1:
 
@@ -1334,12 +2025,9 @@ elif page == "🎯 Predict Customer":
             min_value=0,
             max_value=1000,
             value=30,
-            step=1,
-            help=(
-                "Number of days since the "
-                "customer's most recent purchase."
-            )
+            step=1
         )
+
 
     with col2:
 
@@ -1348,12 +2036,9 @@ elif page == "🎯 Predict Customer":
             min_value=1,
             max_value=1000,
             value=5,
-            step=1,
-            help=(
-                "Number of unique orders "
-                "placed by the customer."
-            )
+            step=1
         )
+
 
     with col3:
 
@@ -1361,20 +2046,18 @@ elif page == "🎯 Predict Customer":
             "💰 Monetary Value (£)",
             min_value=0.0,
             value=1000.0,
-            step=100.0,
-            help=(
-                "Total historical spending "
-                "of the customer."
-            )
+            step=100.0
         )
 
-    st.divider()
 
-    if st.button(
-        "🔍 Predict Customer Segment",
+    analyze = st.button(
+        "✦ Analyze Customer",
         type="primary",
         use_container_width=True
-    ):
+    )
+
+
+    if analyze:
 
         try:
 
@@ -1386,49 +2069,65 @@ elif page == "🎯 Predict Customer":
                 )
             )
 
+
             info = persona_info.get(
                 persona
             )
 
-            st.success(
-                "Customer segment predicted successfully!"
-            )
-
-            st.subheader(
-                "Prediction Result"
-            )
-
-            if info:
-
-                st.header(
-                    f"{info['emoji']} {persona}"
-                )
-
-            else:
-
-                st.header(
-                    f"👤 {persona}"
-                )
-
-            col1, col2 = st.columns(2)
-
-            col1.metric(
-                "Predicted Cluster",
-                cluster
-            )
-
-            col2.metric(
-                "Customer Persona",
-                persona
-            )
 
             st.divider()
 
-            st.subheader(
-                "Customer RFM Profile"
+
+            section_label(
+                "PREDICTION RESULT"
             )
 
+
+            if persona == "Champions":
+
+                persona_badge(
+                    "RETENTION PRIORITY",
+                    "badge-champion"
+                )
+
+
+            elif persona == "Regular Customers":
+
+                persona_badge(
+                    "GROWTH OPPORTUNITY",
+                    "badge-regular"
+                )
+
+
+            elif persona == "New / Promising":
+
+                persona_badge(
+                    "NURTURE CUSTOMER",
+                    "badge-promising"
+                )
+
+
+            else:
+
+                persona_badge(
+                    "REACTIVATION OPPORTUNITY",
+                    "badge-inactive"
+                )
+
+
+            st.header(
+                f"{info['emoji'] if info else '👤'} "
+                f"{persona}"
+            )
+
+
+            st.caption(
+                f"Predicted Cluster {cluster}"
+            )
+
+
             col1, col2, col3 = st.columns(3)
+
 
             col1.metric(
                 "Recency",
@@ -1445,42 +2144,85 @@ elif page == "🎯 Predict Customer":
                 f"£{monetary:,.2f}"
             )
 
+
             if info:
 
                 st.divider()
 
-                st.subheader(
-                    "Customer Interpretation"
-                )
 
-                st.write(
-                    info["description"]
-                )
+                col1, col2 = st.columns(2)
 
-                st.markdown(
-                    "**Typical Segment Characteristics**"
-                )
 
-                for characteristic in info["characteristics"]:
+                with col1:
 
-                    st.write(
-                        f"✓ {characteristic}"
+                    section_label(
+                        "CUSTOMER INSIGHT"
                     )
 
-                st.subheader(
-                    "💡 Recommended Marketing Actions"
-                )
-
-                for action in info["strategy"]:
+                    st.subheader(
+                        "What does this mean?"
+                    )
 
                     st.write(
-                        f"→ {action}"
+                        info["description"]
                     )
+
+                    for characteristic in info[
+                        "characteristics"
+                    ]:
+
+                        st.write(
+                            f"✓ {characteristic}"
+                        )
+
+
+                with col2:
+
+                    section_label(
+                        "NEXT BEST ACTION"
+                    )
+
+                    st.subheader(
+                        "Recommended strategy"
+                    )
+
+                    for action in info[
+                        "strategy"
+                    ]:
+
+                        st.write(
+                            f"→ {action}"
+                        )
+
+
+                with st.expander(
+                    "🧠 How was this prediction generated?"
+                ):
+
+                    st.markdown(
+                        f"""
+**Input**
+
+- Recency: {recency} days
+- Frequency: {frequency} orders
+- Monetary: £{monetary:,.2f}
+
+**Prediction Pipeline**
+
+RFM Input → Log Transformation →
+StandardScaler → K-Means →
+Cluster {cluster} → {persona}
+
+K-Means assigns the customer to the nearest
+learned cluster centroid.
+                        """
+                    )
+
 
         except Exception as error:
 
             st.error(
-                f"Unable to make prediction: {error}"
+                f"Unable to analyze customer: {error}"
             )
 
 
@@ -1490,182 +2232,255 @@ elif page == "🎯 Predict Customer":
 
 elif page == "💡 Marketing Strategy":
 
-    st.title(
-        "💡 Customer Marketing Strategy"
+    hero(
+        "ACTIONABLE INTELLIGENCE",
+
+        "Turn customer insights into action.",
+
+        "Transform customer segments into targeted marketing "
+        "strategies designed to improve retention, repeat "
+        "purchasing and customer value."
     )
 
-    st.write(
-        """
-        Customer segmentation allows businesses to move
-        from one-size-fits-all marketing toward targeted
-        customer engagement strategies.
-        """
+
+    section_label(
+        "CAMPAIGN PLANNER"
     )
 
-    st.divider()
+
+    st.subheader(
+        "Choose a customer segment"
+    )
+
 
     selected_persona = st.selectbox(
-        "Select Customer Persona",
+        "Customer Persona",
         list(
             persona_info.keys()
         )
     )
 
+
     info = persona_info[
         selected_persona
     ]
+
 
     persona_df = df[
         df["Persona"] == selected_persona
     ]
 
+
+    if selected_persona == "Champions":
+
+        persona_badge(
+            "💎 RETAIN & REWARD",
+            "badge-champion"
+        )
+
+
+    elif selected_persona == "Regular Customers":
+
+        persona_badge(
+            "❤️ GROW CUSTOMER VALUE",
+            "badge-regular"
+        )
+
+
+    elif selected_persona == "New / Promising":
+
+        persona_badge(
+            "🌱 BUILD LOYALTY",
+            "badge-promising"
+        )
+
+
+    else:
+
+        persona_badge(
+            "💤 REACTIVATE",
+            "badge-inactive"
+        )
+
+
     st.header(
-        f"{info['emoji']} {selected_persona}"
+        f"{info['emoji']} "
+        f"{selected_persona}"
     )
+
 
     st.write(
         info["description"]
     )
 
-    st.divider()
 
-    st.subheader(
-        "📊 Segment Overview"
+    section_label(
+        "SEGMENT PROFILE"
     )
+
 
     col1, col2, col3, col4 = st.columns(4)
 
+
+    segment_customers = len(
+        persona_df
+    )
+
+
+    segment_percentage = (
+        segment_customers
+        / total_customers
+        * 100
+    )
+
+
     col1.metric(
         "👥 Customers",
-        f"{len(persona_df):,}"
+        f"{segment_customers:,}",
+        f"{segment_percentage:.1f}% of base"
     )
 
-    if not persona_df.empty:
+    col2.metric(
+        "📅 Avg. Recency",
+        f"{persona_df['Recency'].mean():.1f} days"
+    )
 
-        col2.metric(
-            "📅 Avg. Recency",
-            f"{persona_df['Recency'].mean():.1f} days"
-        )
+    col3.metric(
+        "🛍️ Avg. Frequency",
+        f"{persona_df['Frequency'].mean():.1f}"
+    )
 
-        col3.metric(
-            "🛍️ Avg. Frequency",
-            f"{persona_df['Frequency'].mean():.2f}"
-        )
+    col4.metric(
+        "💰 Avg. Spending",
+        f"£{persona_df['Monetary'].mean():,.0f}"
+    )
 
-        col4.metric(
-            "💰 Avg. Spending",
-            f"£{persona_df['Monetary'].mean():,.2f}"
-        )
 
     st.divider()
 
-    st.subheader(
-        "👤 Customer Characteristics"
+
+    col1, col2 = st.columns(
+        [1.1, 1]
     )
 
-    for characteristic in info[
-        "characteristics"
-    ]:
 
-        st.write(
-            f"✓ {characteristic}"
-        )
+    with col1:
 
-    st.divider()
-
-    st.subheader(
-        "🎯 Recommended Marketing Actions"
-    )
-
-    for action in info["strategy"]:
-
-        st.write(
-            f"→ {action}"
-        )
-
-    st.divider()
-
-    st.subheader(
-        "🏆 Business Objective"
-    )
-
-    if selected_persona == "Champions":
-
-        st.success(
-            """
-            **Objective: Retain and Reward**
-
-            Protect these high-value customers through
-            personalized experiences, loyalty benefits and
-            exclusive offers.
-            """
-        )
-
-    elif selected_persona == "Regular Customers":
-
-        st.info(
-            """
-            **Objective: Increase Customer Value**
-
-            Encourage these repeat customers to purchase
-            more frequently and increase their spending,
-            helping them progress toward the Champion segment.
-            """
-        )
-
-    elif selected_persona == "New / Promising":
-
-        st.info(
-            """
-            **Objective: Build Customer Loyalty**
-
-            Encourage additional purchases and develop
-            stronger relationships through onboarding,
-            relevant recommendations and loyalty incentives.
-            """
-        )
-
-    elif selected_persona == "Inactive / Lost":
-
-        st.warning(
-            """
-            **Objective: Customer Reactivation**
-
-            Attempt to bring these customers back using
-            win-back campaigns, personalized offers and
-            limited-time incentives.
-            """
-        )
-
-    st.divider()
-
-    if not persona_df.empty:
-
-        segment_revenue = (
-            persona_df["Monetary"].sum()
-        )
-
-        revenue_percentage = (
-            segment_revenue
-            / total_revenue
-            * 100
+        section_label(
+            "CAMPAIGN RECOMMENDATIONS"
         )
 
         st.subheader(
-            "💰 Segment Spending Contribution"
+            "Recommended actions"
         )
 
-        col1, col2 = st.columns(2)
+        for number, action in enumerate(
+            info["strategy"],
+            start=1
+        ):
 
-        col1.metric(
-            "Total Segment Spending",
-            f"£{segment_revenue:,.2f}"
+            st.write(
+                f"**{number}.** {action}"
+            )
+
+
+    with col2:
+
+        section_label(
+            "BUSINESS OBJECTIVE"
         )
 
-        col2.metric(
-            "Share of Customer Spending",
-            f"{revenue_percentage:.1f}%"
-        )
+
+        if selected_persona == "Champions":
+
+            st.success(
+                """
+### Retain & Reward
+
+Protect high-value customer relationships through
+recognition, exclusivity, personalization and loyalty.
+                """
+            )
+
+
+        elif selected_persona == "Regular Customers":
+
+            st.info(
+                """
+### Grow Customer Value
+
+Increase purchase frequency and encourage relevant
+cross-selling to move customers toward Champion status.
+                """
+            )
+
+
+        elif selected_persona == "New / Promising":
+
+            st.info(
+                """
+### Build Loyalty
+
+Encourage the next purchase through onboarding,
+recommendations and carefully targeted incentives.
+                """
+            )
+
+
+        else:
+
+            st.warning(
+                """
+### Reactivate
+
+Use targeted win-back communication and relevant
+incentives to re-engage inactive customers.
+                """
+            )
+
+
+    st.divider()
+
+
+    section_label(
+        "BUSINESS IMPACT"
+    )
+
+
+    st.subheader(
+        "Segment spending contribution"
+    )
+
+
+    segment_revenue = persona_df[
+        "Monetary"
+    ].sum()
+
+
+    revenue_percentage = (
+        segment_revenue
+        / total_revenue
+        * 100
+    )
+
+
+    col1, col2, col3 = st.columns(3)
+
+
+    col1.metric(
+        "💰 Segment Spending",
+        f"£{segment_revenue:,.0f}"
+    )
+
+    col2.metric(
+        "📊 Share of Spending",
+        f"{revenue_percentage:.1f}%"
+    )
+
+    col3.metric(
+        "👥 Customer Share",
+        f"{segment_percentage:.1f}%"
+    )
 
 
 # ============================================================
