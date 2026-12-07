@@ -653,7 +653,7 @@ if page == "🏠 Overview":
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -698,7 +698,7 @@ if page == "🏠 Overview":
 
         st.plotly_chart(
             fig_pie,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -968,7 +968,7 @@ elif page == "📊 RFM Analysis":
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -990,7 +990,7 @@ elif page == "📊 RFM Analysis":
 
     st.plotly_chart(
         box_fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -1010,7 +1010,7 @@ elif page == "📊 RFM Analysis":
 
     st.dataframe(
         stats,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -1164,7 +1164,7 @@ elif page == "🤖 Customer Segmentation":
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -1211,7 +1211,7 @@ elif page == "🤖 Customer Segmentation":
 
     st.plotly_chart(
         fig2,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -1257,9 +1257,10 @@ elif page == "🤖 Customer Segmentation":
     )
 
 
+
     st.dataframe(
         cluster_summary,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1457,7 +1458,7 @@ customer personas.
 
         st.plotly_chart(
             elbow_fig,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -1511,7 +1512,7 @@ customer personas.
 
         st.plotly_chart(
             silhouette_fig,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -1540,7 +1541,7 @@ customer personas.
 
     st.dataframe(
         display_evaluation,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -2053,7 +2054,7 @@ elif page == "🎯 Predict Customer":
     analyze = st.button(
         "✦ Analyze Customer",
         type="primary",
-        use_container_width=True
+        width="stretch"
     )
 
 
