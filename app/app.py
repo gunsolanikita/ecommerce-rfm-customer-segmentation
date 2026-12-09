@@ -1965,8 +1965,6 @@ elif page == "🔎 Customer Analyzer":
                 st.write(
                     f"→ {action}"
                 )
-
-
 # ============================================================
 # PAGE 7: PREDICT CUSTOMER
 # ============================================================
@@ -1975,17 +1973,18 @@ elif page == "🎯 Predict Customer":
 
     hero(
         "LIVE MACHINE LEARNING",
-
         "Predict a customer's segment.",
-
         "Enter customer purchasing behaviour below. "
         "The trained K-Means model will process the RFM "
         "values and assign the customer to a learned segment."
     )
 
 
-    col1, col2, col3 = st.columns(3)
+    # --------------------------------------------------------
+    # MODEL INFORMATION
+    # --------------------------------------------------------
 
+    col1, col2, col3 = st.columns(3)
 
     col1.metric(
         "🤖 Model",
@@ -2006,19 +2005,33 @@ elif page == "🎯 Predict Customer":
     st.divider()
 
 
+    # --------------------------------------------------------
+    # CUSTOMER INPUT
+    # --------------------------------------------------------
+
     section_label(
         "CUSTOMER INPUT"
     )
-
 
     st.subheader(
         "Enter RFM behaviour"
     )
 
+    st.caption(
+        "Enter a valid purchasing profile. "
+        "The customer must have at least one completed "
+        "order and positive spending."
+    )
+
+
+    # --------------------------------------------------------
+    # INPUT FIELDS
+    # --------------------------------------------------------
 
     col1, col2, col3 = st.columns(3)
 
 
+    # RECENCY
     with col1:
 
         recency = st.number_input(
@@ -2026,30 +2039,55 @@ elif page == "🎯 Predict Customer":
             min_value=0,
             max_value=1000,
             value=30,
-            step=1
+            step=1,
+            help=(
+                "Number of days since the customer's "
+                "most recent purchase."
+            ),
+            key="predict_recency"
         )
 
 
+    # FREQUENCY
     with col2:
 
         frequency = st.number_input(
             "🛍️ Frequency (Orders)",
-            min_value=1,
+            min_value=0,
             max_value=1000,
             value=5,
-            step=1
+            step=1,
+            help=(
+                "Number of completed unique orders. "
+                "At least 1 order is required for prediction."
+            ),
+            key="predict_frequency"
         )
 
 
+    # MONETARY
     with col3:
 
         monetary = st.number_input(
             "💰 Monetary Value (£)",
             min_value=0.0,
+            max_value=1000000.0,
             value=1000.0,
-            step=100.0
+            step=100.0,
+            help=(
+                "Total customer spending. "
+                "The value must be greater than £0."
+            ),
+            key="predict_monetary"
         )
 
+
+    st.write("")
+
+
+    # --------------------------------------------------------
+    # ANALYZE BUTTON
+    # --------------------------------------------------------
 
     analyze = st.button(
         "✦ Analyze Customer",
@@ -2058,175 +2096,328 @@ elif page == "🎯 Predict Customer":
     )
 
 
+    # --------------------------------------------------------
+    # VALIDATION + PREDICTION
+    # --------------------------------------------------------
+
     if analyze:
 
-        try:
+        # ----------------------------------------------------
+        # INVALID: BOTH FREQUENCY AND MONETARY ARE ZERO
+        # ----------------------------------------------------
 
-            cluster, persona = (
-                predict_customer_segment(
-                    recency,
-                    frequency,
-                    monetary
+        if frequency == 0 and monetary == 0:
+
+            st.error(
+                "⚠️ Invalid customer profile. "
+                "Frequency must be at least 1 order and "
+                "Monetary value must be greater than £0."
+            )
+
+
+        # ----------------------------------------------------
+        # INVALID FREQUENCY
+        # ----------------------------------------------------
+
+        elif frequency < 1:
+
+            st.error(
+                "⚠️ Invalid Frequency. "
+                "The customer must have at least "
+                "1 completed order."
+            )
+
+
+        # ----------------------------------------------------
+        # INVALID MONETARY VALUE
+        # ----------------------------------------------------
+
+        elif monetary <= 0:
+
+            st.error(
+                "⚠️ Invalid Monetary Value. "
+                "Customer spending must be greater than £0."
+            )
+
+
+        # ----------------------------------------------------
+        # INVALID RECENCY
+        # ----------------------------------------------------
+
+        elif recency < 0:
+
+            st.error(
+                "⚠️ Invalid Recency. "
+                "Recency cannot be negative."
+            )
+
+
+        # ----------------------------------------------------
+        # VALID INPUT → RUN ML MODEL
+        # ----------------------------------------------------
+
+        else:
+
+            try:
+
+                cluster, persona = (
+                    predict_customer_segment(
+                        recency,
+                        frequency,
+                        monetary
+                    )
                 )
-            )
 
 
-            info = persona_info.get(
-                persona
-            )
-
-
-            st.divider()
-
-
-            section_label(
-                "PREDICTION RESULT"
-            )
-
-
-            if persona == "Champions":
-
-                persona_badge(
-                    "RETENTION PRIORITY",
-                    "badge-champion"
+                info = persona_info.get(
+                    persona
                 )
 
 
-            elif persona == "Regular Customers":
-
-                persona_badge(
-                    "GROWTH OPPORTUNITY",
-                    "badge-regular"
-                )
-
-
-            elif persona == "New / Promising":
-
-                persona_badge(
-                    "NURTURE CUSTOMER",
-                    "badge-promising"
-                )
-
-
-            else:
-
-                persona_badge(
-                    "REACTIVATION OPPORTUNITY",
-                    "badge-inactive"
-                )
-
-
-            st.header(
-                f"{info['emoji'] if info else '👤'} "
-                f"{persona}"
-            )
-
-
-            st.caption(
-                f"Predicted Cluster {cluster}"
-            )
-
-
-            col1, col2, col3 = st.columns(3)
-
-
-            col1.metric(
-                "Recency",
-                f"{recency} days"
-            )
-
-            col2.metric(
-                "Frequency",
-                f"{frequency} orders"
-            )
-
-            col3.metric(
-                "Monetary",
-                f"£{monetary:,.2f}"
-            )
-
-
-            if info:
+                # ------------------------------------------------
+                # PREDICTION RESULT
+                # ------------------------------------------------
 
                 st.divider()
 
+                section_label(
+                    "PREDICTION RESULT"
+                )
 
-                col1, col2 = st.columns(2)
 
+                # ------------------------------------------------
+                # PERSONA BADGE
+                # ------------------------------------------------
 
-                with col1:
+                if persona == "Champions":
 
-                    section_label(
-                        "CUSTOMER INSIGHT"
+                    persona_badge(
+                        "RETENTION PRIORITY",
+                        "badge-champion"
                     )
 
-                    st.subheader(
-                        "What does this mean?"
+
+                elif persona == "Regular Customers":
+
+                    persona_badge(
+                        "GROWTH OPPORTUNITY",
+                        "badge-regular"
                     )
 
-                    st.write(
-                        info["description"]
+
+                elif persona == "New / Promising":
+
+                    persona_badge(
+                        "NURTURE CUSTOMER",
+                        "badge-promising"
                     )
 
-                    for characteristic in info[
-                        "characteristics"
-                    ]:
 
-                        st.write(
-                            f"✓ {characteristic}"
+                else:
+
+                    persona_badge(
+                        "REACTIVATION OPPORTUNITY",
+                        "badge-inactive"
+                    )
+
+
+                # ------------------------------------------------
+                # PERSONA NAME
+                # ------------------------------------------------
+
+                st.header(
+                    f"{info['emoji'] if info else '👤'} "
+                    f"{persona}"
+                )
+
+
+                st.caption(
+                    f"Predicted Cluster {cluster}"
+                )
+
+
+                # ------------------------------------------------
+                # RFM PROFILE USED FOR PREDICTION
+                # ------------------------------------------------
+
+                col1, col2, col3 = st.columns(3)
+
+
+                col1.metric(
+                    "📅 Recency",
+                    f"{recency} days"
+                )
+
+
+                col2.metric(
+                    "🛍️ Frequency",
+                    f"{frequency} orders"
+                )
+
+
+                col3.metric(
+                    "💰 Monetary",
+                    f"£{monetary:,.2f}"
+                )
+
+
+                # ------------------------------------------------
+                # PERSONA INFORMATION
+                # ------------------------------------------------
+
+                if info:
+
+                    st.divider()
+
+
+                    insight_col, action_col = st.columns(2)
+
+
+                    # --------------------------------------------
+                    # CUSTOMER INSIGHT
+                    # --------------------------------------------
+
+                    with insight_col:
+
+                        section_label(
+                            "CUSTOMER INSIGHT"
+                        )
+
+                        st.subheader(
+                            "What does this mean?"
                         )
 
 
-                with col2:
-
-                    section_label(
-                        "NEXT BEST ACTION"
-                    )
-
-                    st.subheader(
-                        "Recommended strategy"
-                    )
-
-                    for action in info[
-                        "strategy"
-                    ]:
-
                         st.write(
-                            f"→ {action}"
+                            info["description"]
                         )
 
 
-                with st.expander(
-                    "🧠 How was this prediction generated?"
-                ):
-
-                    st.markdown(
-                        f"""
-**Input**
-
-- Recency: {recency} days
-- Frequency: {frequency} orders
-- Monetary: £{monetary:,.2f}
-
-**Prediction Pipeline**
-
-RFM Input → Log Transformation →
-StandardScaler → K-Means →
-Cluster {cluster} → {persona}
-
-K-Means assigns the customer to the nearest
-learned cluster centroid.
-                        """
-                    )
+                        st.markdown(
+                            "**Typical segment characteristics**"
+                        )
 
 
-        except Exception as error:
+                        for characteristic in info[
+                            "characteristics"
+                        ]:
 
-            st.error(
-                f"Unable to analyze customer: {error}"
-            )
+                            st.write(
+                                f"✓ {characteristic}"
+                            )
 
 
+                    # --------------------------------------------
+                    # MARKETING STRATEGY
+                    # --------------------------------------------
+
+                    with action_col:
+
+                        section_label(
+                            "NEXT BEST ACTION"
+                        )
+
+                        st.subheader(
+                            "Recommended strategy"
+                        )
+
+
+                        for action in info[
+                            "strategy"
+                        ]:
+
+                            st.write(
+                                f"→ {action}"
+                            )
+
+
+                    # ------------------------------------------------
+                    # TECHNICAL EXPLANATION
+                    # ------------------------------------------------
+
+                    st.divider()
+
+
+                    with st.expander(
+                        "🧠 How was this prediction generated?"
+                    ):
+
+                        st.markdown(
+                            f"""
+### Customer Input
+
+- **Recency:** {recency} days
+- **Frequency:** {frequency} orders
+- **Monetary:** £{monetary:,.2f}
+
+---
+
+### Machine Learning Pipeline
+
+**1. RFM Input**
+
+Recency, Frequency and Monetary values are collected.
+
+↓
+
+**2. Log Transformation**
+
+`log(1 + x)` is applied to reduce skewness and the
+influence of extreme values.
+
+↓
+
+**3. StandardScaler**
+
+The saved StandardScaler transforms the new customer's
+features using the same scaling learned during training.
+
+↓
+
+**4. K-Means Model**
+
+The transformed customer profile is passed to the
+saved K-Means model.
+
+↓
+
+**5. Nearest Centroid**
+
+K-Means compares the customer with the four learned
+cluster centroids.
+
+↓
+
+**6. Cluster Assignment**
+
+The customer is assigned to:
+
+**Cluster {cluster}**
+
+↓
+
+**7. Customer Persona**
+
+The cluster is interpreted as:
+
+### {info['emoji'] if info else '👤'} {persona}
+
+The prediction therefore uses exactly the same
+preprocessing pipeline that was used when the
+K-Means model was trained.
+                            """
+                        )
+
+
+            # ----------------------------------------------------
+            # PREDICTION ERROR
+            # ----------------------------------------------------
+
+            except Exception as error:
+
+                st.error(
+                    f"Unable to analyze customer: {error}"
+                )
 # ============================================================
 # PAGE 8: MARKETING STRATEGY
 # ============================================================
